@@ -142,7 +142,7 @@ window.addEventListener('load', () => {
     document.querySelector('#btn-play').addEventListener('click', () => { startCore(); });
     document.querySelector('#btn-replay').addEventListener('click', () => { startCore(true, false); });
     initUI();
-    if(window.innerWidth <= 582) {
+    if(window.innerWidth <= 550) {
         grandmaSmoosh.style.opacity = 1;
         grandma.style.opacity = 0;
         grandmaLegs.style.opacity = 0;

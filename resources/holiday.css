@@ -1,18 +1,18 @@
 @font-face {
     font-family: 'Pixelify Sans';
-    src: url(/font/PixelifySans-Regular.ttf);
+    src: url(./font/PixelifySans-Regular.ttf);
     font-weight: 400;
 }
 
 @font-face {
     font-family: 'Pixelify Sans';
-    src: url(/font/PixelifySans-Medium.ttf);
+    src: url(./font/PixelifySans-Medium.ttf);
     font-weight: 500;
 }
 
 @font-face {
     font-family: 'NB Architekt';
-    src: url(font/NB-Architekt-Neue-Medium.ttf) format('truetype');
+    src: url(./font/NB-Architekt-Neue-Medium.ttf) format('truetype');
     font-weight: 400;
     font-style: normal;
 }
@@ -85,16 +85,16 @@ button span {
 }
 
 .gh0 {
-    background-image: url(game/images/house0.png);
+    background-image: url(./game/images/house0.png);
 }
 
 .gh1 {
-    background-image: url(game/images/house1.png);
+    background-image: url(./game/images/house1.png);
     display: none;
 }
 
 .gh2 {
-    background-image: url(game/images/house2.png);
+    background-image: url(./game/images/house2.png);
     display: none;
 }
 
@@ -111,15 +111,15 @@ button span {
 }
 
 .gd0 {
-    background-image: url(game/images/door0.png);
+    background-image: url(./game/images/door0.png);
 }
 
 .gd1 {
-    background-image: url(game/images/door1.png);
+    background-image: url(./game/images/door1.png);
 }
 
 .gd2 {
-    background-image: url(game/images/door2.png);
+    background-image: url(./game/images/door2.png);
 }
 
 .dead {
@@ -149,7 +149,7 @@ footer {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin-bottom: -7vh;
+    margin-bottom: -1vh;
     color: #FFBE57;
 }
 
@@ -214,19 +214,19 @@ footer {
 }
 
 .g-bg-b {
-    background-image: url(game/images/g-b.png);
+    background-image: url(./game/images/g-b.png);
 }
 
 .g-bg-m {
-    background-image: url(game/images/g-m.png);
+    background-image: url(./game/images/g-m.png);
 }
 
 .g-bg-f {
-    background-image: url(game/images/g-f.png);
+    background-image: url(./game/images/g-f.png);
 }
 
 .g-bg-s {
-    background-image: url(game/images/g-s.png);
+    background-image: url(./game/images/g-s.png);
 }
 
 .go-bg-container {
@@ -239,20 +239,20 @@ footer {
 }
 
 .go-bg-b {
-    background-image: url(game/images/go-b.png);
+    background-image: url(./game/images/go-b.png);
 }
 
 .go-bg-m {
-    background-image: url(game/images/go-m.png);
+    background-image: url(./game/images/go-m.png);
 }
 
 .go-bg-f {
-    background-image: url(game/images/go-f.png);
+    background-image: url(./game/images/go-f.png);
     background-position: 50%;
 }
 
 .go-bg-s {
-    background-image: url(game/images/go-s.png);
+    background-image: url(./game/images/go-s.png);
 }
 
 .grandma-game button {
@@ -416,11 +416,11 @@ footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(game/images/legs0.png);
+    background-image: url(./game/images/legs0.png);
 }
 
 .zgrandmal0 {
-    background-image: url(game/images/zlegs0.png);
+    background-image: url(./game/images/zlegs0.png);
 }
 
 .grandmal1 {
@@ -429,12 +429,12 @@ footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(game/images/legs1.png);
+    background-image: url(./game/images/legs1.png);
     opacity: 0;
 }
 
 .zgrandmal1 {
-    background-image: url(game/images/zlegs1.png);
+    background-image: url(./game/images/zlegs1.png);
 }
 
 .grandmal2 {
@@ -443,12 +443,12 @@ footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(game/images/legs2.png);
+    background-image: url(./game/images/legs2.png);
     opacity: 0;
 }
 
 .zgrandmal2 {
-    background-image: url(game/images/zlegs2.png);
+    background-image: url(./game/images/zlegs2.png);
 }
 
 .grandmas {
@@ -465,22 +465,22 @@ footer {
 .grandmas0 {
     width: 100%;
     height: 100%;
-    background-image: url(game/images/grandma-splat0.png);
+    background-image: url(./game/images/grandma-splat0.png);
 }
 
 .zgrandmas0 {
-    background-image: url(game/images/zgrandma-splat0.png);
+    background-image: url(./game/images/zgrandma-splat0.png);
 }
 
 .grandmas1 {
     width: 100%;
     height: 100%;
-    background-image: url(game/images/grandma-splat1.png);
+    background-image: url(./game/images/grandma-splat1.png);
     display: 0;
 }
 
 .zgrandmas1 {
-    background-image: url(game/images/zgrandma-splat1.png);
+    background-image: url(./game/images/zgrandma-splat1.png);
 }
 
 .grandma-container {
@@ -510,7 +510,7 @@ footer {
     left: 0;
     width: 207px;
     height: 224px;
-    background-image: url(game/images/bag.png);
+    background-image: url(./game/images/bag.png);
     background-size: contain;
     background-repeat: no-repeat;
     transform: scale(0.45, 0.35);
@@ -536,12 +536,12 @@ footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(game/images/bodyl.png);
+    background-image: url(./game/images/bodyl.png);
     opacity: 0;
 }
 
 .zgrandmal {
-    background-image: url(game/images/zbodyl.png);
+    background-image: url(./game/images/zbodyl.png);
 }
 
 .grandmar {
@@ -550,12 +550,12 @@ footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(game/images/bodyr.png);
+    background-image: url(./game/images/bodyr.png);
     opacity: 0;
 }
 
 .zgrandmar {
-    background-image: url(game/images/zbodyr.png);
+    background-image: url(./game/images/zbodyr.png);
 }
 
 .grandmac {
@@ -564,11 +564,11 @@ footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(game/images/bodyc.png);
+    background-image: url(./game/images/bodyc.png);
 }
 
 .zgrandmac {
-    background-image: url(game/images/zbodyc.png);
+    background-image: url(./game/images/zbodyc.png);
 }
 
 .moon {
@@ -585,13 +585,13 @@ footer {
 .moon0 {
     width: 100%;
     height: 100%;
-    background-image: url(game/images/moon-light.png);
+    background-image: url(./game/images/moon-light.png);
 }
 
 .moon1 {
     width: 100%;
     height: 100%;
-    background-image: url(game/images/moon-dark.png);
+    background-image: url(./game/images/moon-dark.png);
     display: none;
 }
 
@@ -641,7 +641,7 @@ footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(game/images/amber0.png);
+    background-image: url(./game/images/amber0.png);
     background-size: contain;
     background-repeat: no-repeat;
 }
@@ -652,7 +652,7 @@ footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(game/images/amber1.png);
+    background-image: url(./game/images/amber1.png);
     background-size: contain;
     background-repeat: no-repeat;
 }
@@ -670,19 +670,19 @@ footer {
 .buff-double {
     width: 170px;
     height: 166px;
-    background-image: url(game/images/buff-double.png);
+    background-image: url(./game/images/buff-double.png);
 }
 
 .buff-fast {
     width: 111px;
     height: 201px;
-    background-image: url(game/images/buff-fast.png);
+    background-image: url(./game/images/buff-fast.png);
 }
 
 .buff-slow {
     width: 172px;
     height: 182px;
-    background-image: url(game/images/buff-slow.png);
+    background-image: url(./game/images/buff-slow.png);
 }
 
 .pressie {
@@ -698,269 +698,169 @@ footer {
 .p0 {
     width: 174px;
     height: 174px;
-    background-image: url(game/images/p0.png);
+    background-image: url(./game/images/p0.png);
     display: block;
 }
 
 .p0-glow {
     width: 174px;
     height: 174px;
-    background-image: url(game/images/p0glow.png);
+    background-image: url(./game/images/p0glow.png);
     display: none;
 }
 
 .p1 {
     width: 172px;
     height: 204px;
-    background-image: url(game/images/p1.png);
+    background-image: url(./game/images/p1.png);
     display: block;
 }
 
 .p1-glow {
     width: 172px;
     height: 204px;
-    background-image: url(game/images/p1glow.png);
+    background-image: url(./game/images/p1glow.png);
     display: none;
 }
 
 .p2 {
     width: 194px;
     height: 214px;
-    background-image: url(game/images/p2.png);
+    background-image: url(./game/images/p2.png);
     display: block;
 }
 
 .p2-glow {
     width: 194px;
     height: 214px;
-    background-image: url(game/images/p2glow.png);
+    background-image: url(./game/images/p2glow.png);
     display: none;
 }
 
 .p3 {
     width: 154px;
     height: 174px;
-    background-image: url(game/images/p3.png);
+    background-image: url(./game/images/p3.png);
     display: block;
 }
 
 .p3-glow {
     width: 154px;
     height: 174px;
-    background-image: url(game/images/p3glow.png);
+    background-image: url(./game/images/p3glow.png);
     display: none;
 }
 
 .p4 {
     width: 174px;
     height: 166px;
-    background-image: url(game/images/p4.png);
+    background-image: url(./game/images/p4.png);
     display: block;
 }
 
 .p4-glow {
     width: 174px;
     height: 166px;
-    background-image: url(game/images/p4glow.png);
+    background-image: url(./game/images/p4glow.png);
     display: none;
 }
 
 .p5 {
     width: 174px;
     height: 164px;
-    background-image: url(game/images/p5.png);
+    background-image: url(./game/images/p5.png);
     display: block;
 }
 
 .p5-glow {
     width: 174px;
     height: 164px;
-    background-image: url(game/images/p5glow.png);
+    background-image: url(./game/images/p5glow.png);
     display: none;
 }
 
 .p6 {
     width: 204px;
     height: 184px;
-    background-image: url(game/images/p6.png);
+    background-image: url(./game/images/p6.png);
     display: block;
 }
 
 .p6-glow {
     width: 204px;
     height: 184px;
-    background-image: url(game/images/p6glow.png);
+    background-image: url(./game/images/p6glow.png);
     display: none;
 }
 
 .p7 {
     width: 204px;
     height: 164px;
-    background-image: url(game/images/p7.png);
+    background-image: url(./game/images/p7.png);
     display: block;
 }
 
 .p7-glow {
     width: 204px;
     height: 164px;
-    background-image: url(game/images/p7glow.png);
+    background-image: url(./game/images/p7glow.png);
     display: none;
 }
 
 .p8 {
     width: 184px;
     height: 164px;
-    background-image: url(game/images/p8.png);
+    background-image: url(./game/images/p8.png);
     display: block;
 }
 
 .p8-glow {
     width: 184px;
     height: 164px;
-    background-image: url(game/images/p8glow.png);
+    background-image: url(./game/images/p8glow.png);
     display: none;
 }
 
 .p9 {
     width: 174px;
     height: 164px;
-    background-image: url(game/images/p9.png);
+    background-image: url(./game/images/p9.png);
     display: block;
 }
 
 .p9-glow {
     width: 174px;
     height: 164px;
-    background-image: url(game/images/p9glow.png);
+    background-image: url(./game/images/p9glow.png);
     display: none;
 }
 
 .p10 {
     width: 209px;
     height: 194px;
-    background-image: url(game/images/p10.png);
+    background-image: url(./game/images/p10.png);
     display: block;
 }
 
 .p10-glow {
     width: 209px;
     height: 194px;
-    background-image: url(game/images/p10glow.png);
+    background-image: url(./game/images/p10glow.png);
     display: none;
 }
 
 .p11 {
     width: 204px;
     height: 194px;
-    background-image: url(game/images/p11.png);
+    background-image: url(./game/images/p11.png);
     display: block;
 }
 
 .p11-glow {
     width: 204px;
     height: 194px;
-    background-image: url(game/images/p11glow.png);
+    background-image: url(./game/images/p11glow.png);
     display: none;
-}
-
-.sm0 {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-position: center bottom;
-    background-image: url(sm/sm0.png);
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0;
-}
-
-.sm1 {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-position: center bottom;
-    background-image: url(sm/sm1.png);
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0;
-}
-
-.sm2 {
-    position: absolute;
-    bottom: 40px;
-    right: -100px;
-    width: 45%;
-    height: 45%;
-    background-position: center bottom;
-    background-image: url(sm/sm2.png);
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0;
-}
-
-.sm3 {
-    position: absolute;
-    bottom: 40px;
-    right: -100px;
-    width: 45%;
-    height: 45%;
-    background-position: center bottom;
-    background-image: url(sm/sm3.png);
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0;
-}
-
-.sm4 {
-    position: absolute;
-    bottom: 40px;
-    right: -100px;
-    width: 45%;
-    height: 45%;
-    background-position: center bottom;
-    background-image: url(sm/sm4.png);
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0;
-}
-
-.sm5 {
-    position: absolute;
-    bottom: 40px;
-    right: -100px;
-    width: 45%;
-    height: 45%;
-    background-position: center bottom;
-    background-image: url(sm/sm5.png);
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0;
-}
-
-.snow0 {
-    position: absolute;
-    top: 0;
-    left: 0;
-    background-image: url(sm/snow0.png);
-    background-size: cover;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-}
-
-.snow1 {
-    position: absolute;
-    top: 0;
-    left: 0;
-    background-image: url(sm/snow1.png);
-    background-size: cover;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
 }
 
 .sleigh {
@@ -972,7 +872,7 @@ footer {
 }
 
 .santa0 {
-    background-image: url(game/images/santa0.png);
+    background-image: url(./game/images/santa0.png);
     width: 100%;
     height: 100%;
     background-size: contain;
@@ -981,7 +881,7 @@ footer {
 }
 
 .santa1 {
-    background-image: url(game/images/santa1.png);
+    background-image: url(./game/images/santa1.png);
     width: 100%;
     height: 100%;
     background-size: contain;
@@ -1011,7 +911,7 @@ footer {
     left: 17%;
     width: 198px;
     height: 178px;
-    background-image: url(game/images/grave-cross.png);
+    background-image: url(./game/images/grave-cross.png);
 }
 
 .grave-rip {
@@ -1019,7 +919,7 @@ footer {
     left: 25%;
     width: 196px;
     height: 146px;
-    background-image: url(game/images/grave-rip.png);
+    background-image: url(./game/images/grave-rip.png);
 }
 
 .grave-far {
@@ -1047,7 +947,7 @@ footer {
     left: -4%;
     width: 297px;
     height: 275px;
-    background-image: url(game/images/grave-runovers.png);
+    background-image: url(./game/images/grave-runovers.png);
 }
 
 .score-grandma h5 {
@@ -1064,7 +964,7 @@ footer {
     left: 31%;
     width: 463px;
     height: 454px;
-    background-image: url(game/images/grave-score.png);
+    background-image: url(./game/images/grave-score.png);
     flex-direction: row;
     align-items: flex-start;
     font-size: 1.4em;
@@ -1085,7 +985,7 @@ footer {
     left: 64%;
     width: 368px;
     height: 408px;
-    background-image: url(game/images/grave-highscores.png);
+    background-image: url(./game/images/grave-highscores.png);
     flex-direction: row;
     align-items: flex-start;
 }
@@ -1109,14 +1009,14 @@ footer {
 .reindeer-r0 {
     width: 100%;
     height: 100%;
-    background-image: url(game/images/deer-run0.png);
+    background-image: url(./game/images/deer-run0.png);
     display: block;
 }
 
 .reindeer-r1 {
     width: 100%;
     height: 100%;
-    background-image: url(game/images/deer-run1.png);
+    background-image: url(./game/images/deer-run1.png);
     display: none;
 }
 
@@ -1135,21 +1035,21 @@ footer {
 .reindeer0 {
     width: 100%;
     height: 100%;
-    background-image: url(game/images/deer0.png);
+    background-image: url(./game/images/deer0.png);
     display: block;
 }
 
 .reindeer1 {
     width: 100%;
     height: 100%;
-    background-image: url(game/images/deer1.png);
+    background-image: url(./game/images/deer1.png);
     display: none;
 }
 
 .reindeer2 {
     width: 100%;
     height: 100%;
-    background-image: url(game/images/deer2.png);
+    background-image: url(./game/images/deer2.png);
     display: none;
 }
 
@@ -1180,46 +1080,6 @@ img.ff-santa-hat {
 
 .funfive-wrapper .flex-wrapper {
     position: relative;
-}
-
-#feed {
-    border: 10px solid black;
-    padding: 0 40px 80px 40px;
-    position: relative;
-    margin-bottom: 28%;
-}
-
-#feed-envelope {
-    z-index: 999;
-    position: fixed;
-    bottom: 0;
-    left: calc(12vw + 40px);
-    width: calc((100% - 12vw - 64px) * .6);
-    pointer-events: none;
-}
-
-.new-fives {
-    background-color: transparent;
-    border: 20px solid transparent;
-    border-image: url(../holiday/ff-border.svg) 20;
-    padding: 20px;
-}
-
-.new-fives-confirm {
-    display: none;
-}
-
-.holiday-confirm {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    grid-column: 2 / 3;
-    grid-row: 1 / 4;
-    border: 20px solid transparent;
-    border-image: url(../holiday/ff-border.svg) 20;
-    padding: 20px;
-    pointer-events: none;
-    opacity: 0;
 }
 
 .toggle-items {
@@ -1271,7 +1131,7 @@ img.ff-santa-hat {
     position: absolute;
     left: 20px;
     bottom: -280px;
-    background-image: url(game/images/zhand.png);
+    background-image: url(./game/images/zhand.png);
     width: 192px;
     height: 279px;
 }
@@ -1280,7 +1140,7 @@ img.ff-santa-hat {
     position: absolute;
     left: 45px;
     bottom: -65px;
-    background-image: url(game/images/zground.png);
+    background-image: url(./game/images/zground.png);
     width: 208px;
     height: 65px;
 }
@@ -1311,7 +1171,7 @@ img.ff-santa-hat {
     font-size: 1.2rem;
 }
 
-@media screen and (max-width: 582px) {
+@media screen and (max-width: 550px) {
     .game-info {
         display: none;
     }
