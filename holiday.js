@@ -73,7 +73,7 @@ const maxReindeerDropProbability = 0.95;
 const treeDropWait = { min: 35, max: 200 };
 const fibFloor = 50;
 
-var sleigh, specialItemInterval, grandma, grandmaSmoosh, grandmaSmooshWidth, grandmaLegs, grandmaBag, grandmaWidth, board, boardWidth, boardLeft, boardBottom, playerInfo, gameCountDown, walkInterval, gBB, currentWalkBuffDuration, currentPointBuffDuration;
+var sleigh, specialItemInterval, grandma, grandmaSmoosh, grandmaSmooshWidth, grandmaLegs, grandmaBag, grandmaWidth, board, boardWidth, boardLeft, boardBottom, gameCountDown, walkInterval, gBB, currentWalkBuffDuration, currentPointBuffDuration;
 var gBgF, gBgM, gBgB, gBgS, goBgF, goBgM, goBgB, goBgS;
 var items = [];
 var currentItemDropWait = 0;
@@ -85,8 +85,6 @@ var snowStep = 0;
 var maxSnowStep = 1;
 var smStep = 0;
 var maxSMStep = 5;
-var currentScore = 0;
-var grandMaSmooshes = 0;
 var walkStep = 0;
 var maxWalkSteps = 2;
 var walkReady = true;
@@ -103,6 +101,7 @@ var flipPressie = 0;
 var animatingSleigh = true;
 var sleighSpeed = 2;
 var zombieMode = false;
+const playerInfo = {s: 0, hs: 0, gro: 0};
 
 window.addEventListener('load', () => {
     sleigh = document.querySelector('.sleigh');
@@ -138,33 +137,26 @@ window.addEventListener('load', () => {
         gBgS.style.transform = flipFrame == 0 ? 'scaleX(-1)' : 'scaleX(1)';
         goBgS.style.transform = flipFrame == 0 ? 'scaleX(-1)' : 'scaleX(1)';
     }, 350);
-    document.querySelector('#btn-play-hundo').addEventListener('click', () => {
-        buttonPress.play();
-        setTimeout(() => {
-            handleGameStart(true);
-        }, 600);
-    });
-    document.querySelector('#btn-replay-hundo').addEventListener('click', () => {
-        buttonPress.play();
-        setTimeout(() => {
-            handleGameRestart(true);
-        }, 600);
-    });
-    document.querySelector('#btn-play').addEventListener('click', () => {
-        buttonPress.play();
-        setTimeout(() => {
-            handleGameStart();
-        }, 600);
-    });
-    document.querySelector('#btn-replay').addEventListener('click', () => {
-        buttonPress.play();
-        setTimeout(() => {
-            handleGameRestart();
-        }, 600);
-    });
-    updateUI();
-    window.requestAnimationFrame(grandmaTick);
+    document.querySelector('#btn-play-hundo').addEventListener('click', () => { startCore(true, false);});
+    document.querySelector('#btn-replay-hundo').addEventListener('click', () => { startCore(true, true); });
+    document.querySelector('#btn-play').addEventListener('click', () => { startCore(); });
+    document.querySelector('#btn-replay').addEventListener('click', () => { startCore(true, false); });
+    initUI();
+    if(window.innerWidth <= 582) {
+        grandmaSmoosh.style.opacity = 1;
+        grandma.style.opacity = 0;
+        grandmaLegs.style.opacity = 0;
+        grandmaBag.style.opacity = 0;
+    }
 });
+
+const startCore = (isRestart = false, isHundo = false) => {
+    buttonPress.play();
+        setTimeout(() => {
+            if(isRestart){ handleGameRestart(isHundo); }
+            else { handleGameStart(isHundo); }
+    }, 600);
+}
 
 const animateSleigh = () => {
     const reverse = Math.random() < 0.5;
@@ -183,13 +175,41 @@ const animateSleigh = () => {
     });
 }
 
-const updateUI = () => {
-    // getHighScore().then(() => {
-    //     document.body.style.pointerEvents = 'all';
-    //     initHundoButtons();
-    // });
-    // getLeaderBoard();
+const initUI = () => {
+    getScoresFromStorage();
+    updateUIScores();
+    initHundoButtons();
+    window.requestAnimationFrame(grandmaTick);
 };
+
+const getScoresFromStorage = () => {
+    if(localStorage.getItem('fnsz-grr-hs') === null) {
+        localStorage.setItem('fnsz-grr-hs', 0);
+        localStorage.setItem('fnsz-grr-gro', 0);
+    }
+    playerInfo.s = 0;
+    playerInfo.hs = parseInt(localStorage.getItem('fnsz-grr-hs'));
+    playerInfo.gro = parseInt(localStorage.getItem('fnsz-grr-gro'));
+}
+
+const updateStorageScores = () => {
+    localStorage.setItem('fnsz-grr-hs', playerInfo.hs);
+    localStorage.setItem('fnsz-grr-gro', playerInfo.gro);
+}
+
+const updateInGameScores = (s) => {
+    playerInfo.s += s;
+    if(playerInfo.s > playerInfo.hs) { playerInfo.hs = playerInfo.s; }
+}
+
+const updateUIScores = () => {
+    document.getElementById('score-ui').innerHTML = playerInfo.s;
+    document.getElementById('high-ui').innerHTML = playerInfo.hs;
+    document.getElementById('gro-ui').innerHTML = playerInfo.gro;
+    document.getElementById('score-grave').innerHTML = playerInfo.s;
+    document.getElementById('high-grave').innerHTML = playerInfo.hs;
+    document.getElementById('gro-grave').innerHTML = playerInfo.gro;
+}
 
 window.addEventListener('resize', () => {
     if (!board) { return; }
@@ -197,66 +217,6 @@ window.addEventListener('resize', () => {
     boardWidth = board.getBoundingClientRect().width;
     boardLeft = board.getBoundingClientRect().left;
 });
-
-async function getHighScore() {
-    const query = new Parse.Query('Player');
-    const funsizer = Parse.User.current();
-    query.equalTo('Email', funsizer.get('email'));
-    query.select('grandma', 'Name');
-    try {
-        var p = await query.find();
-        p = p[0];
-        playerInfo = { id: p.id, hs: p.get('grandma')[0], gro: p.get('grandma')[1], n: p.get('Name') };
-        document.getElementById('cHS').innerHTML = playerInfo.hs;
-        grandMaSmooshes = playerInfo.gro;
-        return
-    } catch (error) {
-        throw (error);
-    }
-}
-
-async function updateHighScore() {
-    if (currentScore > playerInfo.hs) { playerInfo.hs = currentScore; }
-    document.getElementById('cHS').innerHTML = playerInfo.hs;
-    document.getElementById('grave-score-you').innerHTML = currentScore;
-    document.getElementById('grave-high-you').innerHTML = playerInfo.hs;
-    playerInfo.gro = grandMaSmooshes;
-    var p = new Player();
-    p.set("objectId", playerInfo.id);
-    p.set("grandma", [playerInfo.hs, playerInfo.gro]);
-    p.save().then(() => {
-        getLeaderBoard();
-        initHundoButtons();
-    }).catch(function (e) {
-        console.log(`Error updating high score : ${e.code} - ${e.message}`);
-    });
-}
-
-async function getLeaderBoard() {
-    var runOvers = 0;
-    var leaders = [];
-    const query = new Parse.Query('Player');
-    query.equalTo('Active', true);
-    query.select('grandma', 'Name');
-    try {
-        var lb = await query.find();
-        lb.forEach((l) => {
-            const g = l.get('grandma');
-            if (g.length > 0) {
-                const s = parseInt(g[0]);
-                if (s > 0) {
-                    leaders.push({ name: l.get('Name').split(' ')[0], score: s });
-                }
-                runOvers += parseInt(g[1]);
-            }
-        });
-        leaders = leaders.sort((a, b) => { return b.score - a.score; });
-        document.querySelector('#grave-score-grandma').innerHTML = runOvers;
-        return
-    } catch (error) {
-        throw (error);
-    }
-}
 
 var zombieTL;
 const initGrave = () => {
@@ -376,20 +336,17 @@ const handleAmber = () => {
 }
 
 const updateScore = (isReset = false, isSpecial = false) => {
-    if (isReset) {
-        if (isHundoStart) { currentScore = getFibNum(playerInfo.hs); }
-        else { currentScore = 0; }
-    }
+    if (isReset) { updateInGameScores(isHundoStart ? getFibNum(playerInfo.hs) : 0); }
     else {
-        currentScore += currentPointValue * (isSpecial ? 5 : 1);
-        if (currentScore == 311) { handleAmber(); }
+        updateInGameScores(currentPointValue * (isSpecial ? 5 : 1));
+        if (playerInfo.s == 311) { handleAmber(); }
         if (reindeerDropProbability < maxReindeerDropProbability) {
-            const floorVal = Math.floor(currentScore / reindeerDropProbabilityThreshold) - 1;
+            const floorVal = Math.floor(playerInfo.s / reindeerDropProbabilityThreshold) - 1;
             const probMod = floorVal / 10;
             reindeerDropProbability = Math.min(Math.max(baseReindeerDropProbability, baseReindeerDropProbability + probMod), maxReindeerDropProbability);
         }
     }
-    document.getElementById('cS').innerHTML = currentScore;
+    updateUIScores();
 }
 
 const handleShouldDropItem = () => {
@@ -500,10 +457,12 @@ const removeItem = (p) => {
 };
 
 const handleGameOver = () => {
+    playerInfo.gro++;
+    updateStorageScores();
+    updateUIScores();
     clearBuffs();
     document.querySelector('.zombie-container').style.opacity = 0;
-    grandMaSmooshes++;
-    zombieMode = ((grandMaSmooshes % 3 == 0) && (Math.random() < 0.75));
+    zombieMode = ((playerInfo.gro % 3 == 0) && (Math.random() < 0.75));
     if (zombieMode) { initGrave(); }
     else { smoosh.play(); }
     grandmaSmoosh.style.opacity = 1;
@@ -525,7 +484,6 @@ const handleGameOver = () => {
         p.htmlItem.remove();
     });
     items = [];
-    updateHighScore();
     window.clearInterval(specialItemInterval);
     specialItemInterval = null;
     document.querySelector('.g-bg-container').style.display = 'none';
@@ -595,9 +553,9 @@ const runCountDown = () => {
     countDownSound.play();
     gameCountDown = setInterval(() => {
         if (count == 1) {
-            noggedUp = false;
             gameReady = true;
             document.querySelector('.game-countdown').style.display = 'none';
+            getScoresFromStorage();
             updateScore(true);
             clearInterval(gameCountDown);
             specialItemInterval = window.setInterval(() => {
@@ -655,6 +613,7 @@ const grandmaTick = () => {
             animBag.kill();
         }
         shouldStop = false;
+        console.log
     }
     else if (shouldGoLeft) {
         if (anim) {

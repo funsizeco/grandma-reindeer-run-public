@@ -150,7 +150,7 @@ footer {
     justify-content: center;
     gap: 8px;
     margin-bottom: -7vh;
-    color: #FFBE57;;
+    color: #FFBE57;
 }
 
 .grandma-game {
@@ -1028,6 +1028,7 @@ footer {
 
 .score-big {
     font-size: 6rem !important;
+    margin-top: -10px
 }
 
 .score-container {
@@ -1051,10 +1052,11 @@ footer {
 
 .score-grandma h5 {
     max-width: 50%;
+    margin: 0;
 }
 
 .score-grandma .score-container {
-    padding-bottom: 70px;
+    padding-bottom: 20px;
 }
 
 .score-you {
@@ -1069,12 +1071,13 @@ footer {
 }
 
 .score-you .score-container {
-    padding-top: 300px;
+    padding-top: 290px;
     width: 25%;
 }
 
 .score-you h5 {
-    width: 50%;
+    width: 100%;
+    margin: 0;
 }
 
 .score-leads {
@@ -1282,9 +1285,46 @@ img.ff-santa-hat {
     height: 65px;
 }
 
-@media screen and (max-width: 650px) {
-    #myspace-hat {
-        top: -0px;
-        left: -10%;
+.mobile {
+    display: none;
+    flex-direction: column;
+    width: 65vw;
+    position: absolute;
+    top: 5vh;
+    align-items: center;
+    color: #374D62;
+    text-align: center;
+    font-size: 1.2rem;
+    gap: 0;
+    padding: 24px;
+}
+
+.mobile h2 {
+    color: #FFBE57;
+    margin: 0;
+}
+
+.mobile h5 {
+    font-weight: 500;
+    margin: 0;
+    margin-top: 3vh;
+    font-size: 1.2rem;
+}
+
+@media screen and (max-width: 582px) {
+    .game-info {
+        display: none;
+    }
+
+    .game-start {
+        display: none;
+    }
+
+    footer {
+        display: none;
+    }
+
+    .mobile {
+        display: flex;
     }
 }
